@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../theme/app_theme.dart';
+import 'app_shell.dart';
 
 class OnboardingWelcomeScreen extends StatefulWidget {
   const OnboardingWelcomeScreen({super.key});
@@ -43,7 +44,9 @@ class _OnboardingWelcomeScreenState extends State<OnboardingWelcomeScreen>
     await prefs.setBool("onboarding_completed", true);
 
     if (!mounted) return;
-    Navigator.pushReplacementNamed(context, "/main");
+    Navigator.of(
+      context,
+    ).pushReplacement(MaterialPageRoute(builder: (_) => const AppShell()));
   }
 
   @override
